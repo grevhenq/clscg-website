@@ -16,7 +16,9 @@ function loader(){
   window.addEventListener('load',close,{once:true});setTimeout(close,2500);
 }
 /* ---- staggered reveals ---- */
-var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:0}):null;
+function sweep(){var h=innerHeight;[].forEach.call(d.querySelectorAll('[data-r]:not(.in)'),function(el){var r=el.getBoundingClientRect();if(r.top<h*0.98&&r.bottom>0){el.classList.add('in');io&&io.unobserve(el)}})}
+window.addEventListener('scroll',function(){requestAnimationFrame(sweep)},{passive:true});window.addEventListener('load',sweep);setTimeout(sweep,400);
 function reveal(scope){[].forEach.call((scope||d).querySelectorAll('[data-r]:not(.obs)'),function(el){el.classList.add('obs');if(io&&!RM)io.observe(el);else el.classList.add('in')})}
 /* ---- hero network (2D canvas, no WebGL) ---- */
 function globe(){
